@@ -1,0 +1,5 @@
+# Development overrides (base.yaml values are defaults; set
+# RUDRA_CONFIG_FILE=config/development.yaml or let env vars override).
+environment: development
+log_level: DEBUG
+database_url: "postgresql+psycopg://rudra:rudra_dev_password_change_me@localhost:5432/rudra"

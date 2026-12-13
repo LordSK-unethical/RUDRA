@@ -1,0 +1,17 @@
+# RUDRA base configuration. No secrets here — environment variables override
+# every value (prefix RUDRA_, see src/rudra/core/config.py).
+app:
+  name: rudra
+  version: "0.1.0"
+environment: development
+mode: simulation
+log_level: INFO
+log_file: null
+database_url: "sqlite+pysqlite:///./rudra_dev.db"
+mlflow_enabled: false
+mlflow_tracking_uri: "http://localhost:5000"
+mlflow_experiment_name: rudra-foundation
+risk:
+  max_open_positions: 16
+  max_position_size: 1000000.0
+  max_gross_exposure: 10000000.0

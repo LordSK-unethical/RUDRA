@@ -1,0 +1,4 @@
+# Reference for src/rudra/core/logging.py defaults (used when env/file unset).
+level: INFO
+format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+file: null

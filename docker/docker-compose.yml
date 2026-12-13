@@ -1,0 +1,61 @@
+name: rudra
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rudra}
+      POSTGRES_USER: ${POSTGRES_USER:-rudra}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rudra_dev_password_change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rudra} -d ${POSTGRES_DB:-rudra}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    environment:
+      RUDRA_MODE: simulation
+      RUDRA_DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-rudra}:${POSTGRES_PASSWORD:-rudra_dev_password_change_me}@postgres:5432/${POSTGRES_DB:-rudra}
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles: ["app"]
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    command: >-
+      server --host 0.0.0.0 --port 5000
+      --backend-store-uri postgresql+psycopg://${POSTGRES_USER:-rudra}:${POSTGRES_PASSWORD:-rudra_dev_password_change_me}@postgres:5432/${POSTGRES_DB:-rudra}
+      --default-artifact-root /mlflow/artifacts
+    ports:
+      - "5000:5000"
+    volumes:
+      - mlflow_data:/mlflow/artifacts
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles: ["mlflow"]
+
+  redis:
+    # Optional: no component requires Redis in this foundation.
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    profiles: ["redis"]
+
+volumes:
+  postgres_data:
+  mlflow_data:
+  redis_data:

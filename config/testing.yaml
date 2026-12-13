@@ -1,0 +1,4 @@
+environment: testing
+log_level: WARNING
+database_url: "sqlite+pysqlite:///:memory:"
+mlflow_enabled: false

@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Genesis v1
+
+- `src/rudra/genesis/`: market-data engine (CSV/Parquet/Pandas/Polars,
+  validation, clock), Decimal account ledger + margin, risk engine,
+  next-bar execution (spread/slippage/fees), SL/TP engine (gap handling,
+  adverse-first ambiguity, ADR-0006), independent positions incl. partial
+  closes, Gymnasium `GenesisEnv` (Dict observations, structured actions +
+  Gym translator), append-only recorder + deterministic replay
+  (ADR-0007), expanded evaluation + chronological splits, zero-default
+  reward interface (+ labelled experimental adapter), persistence +
+  Alembic 0002, `scripts/genesis_demo.py`, full Genesis docs.
+- Foundation modules unchanged except additive DB model registration.
+
 ## [0.1.0] — Foundation
 
 Implemented and verified on the dev machine (Windows 11, Python 3.12 via uv):

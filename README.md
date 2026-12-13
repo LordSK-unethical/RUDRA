@@ -29,10 +29,18 @@ See [`docs/PROJECT_VISION.md`](docs/PROJECT_VISION.md).
 
 ## Status
 
-Foundation / Phase 1–6 of the master plan: implemented and tested
-(see `CHANGELOG.md` for the verified summary; commands below). Database
-migrations verified on SQLite; Docker/PostgreSQL services are defined but
-were not runnable on the foundation dev machine (no Docker installed) —
+Foundation (v0.1.0) **plus Genesis v1** (`src/rudra/genesis/`): the first
+complete trading simulation environment — next-bar execution with
+spread/slippage/fees, independent positions with SL/TP (adverse-first
+ambiguity), Decimal accounting/margin, risk limits, Dict Gymnasium
+observations, append-only recording + deterministic replay, expanded
+evaluation, and SQLite/PostgreSQL persistence (Alembic 0002). See
+`docs/genesis/` (start with `GENESIS_OVERVIEW.md`) and run the demo:
+`uv run python scripts/genesis_demo.py` (synthetic data, scripted dummy —
+mechanics only, no intelligence claim).
+
+Database migrations verified on SQLite; Docker/PostgreSQL services are
+defined but were not runnable on the dev machine (no Docker installed) —
 documented honestly in `docs/DEVELOPMENT_SETUP.md`.
 
 ## Technology stack

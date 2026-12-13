@@ -1,5 +1,18 @@
 # Changelog
 
+## [Unreleased] — Genesis 3a
+
+- Dukascopy acquisition layer (`dukascopy-python` 7.0.0; legacy `dukascpy`
+  is 404 on PyPI — documented), month-chunked downloads with retries,
+  immutable raw Parquet + manifests/checksums; real XAUUSD/BTCUSD M1
+  Oct–Nov 2026 acquired and validated.
+- M15 aggregation with completeness rules + availability timestamps.
+- Multi-instrument Genesis env (shared account, per-instrument execution).
+- Experiment manifests/freeze + Oct/Nov isolation, scripted + seeded-random
+  validation runs with replay verification, HTML/JSON/CSV report, CLI.
+- Cross-instrument SL/TP scan bug found in first Oct run, fixed + regression
+  test, Oct rerun (labelled); genuine training explicitly NOT implemented.
+
 ## [Unreleased] — Genesis v1
 
 - `src/rudra/genesis/`: market-data engine (CSV/Parquet/Pandas/Polars,

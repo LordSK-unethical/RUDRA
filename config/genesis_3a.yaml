@@ -1,0 +1,20 @@
+# Genesis 3a experiment configuration (assumptions labelled, see
+# src/rudra/genesis/instrument_specs.py). No secrets, no live trading.
+experiment: genesis-3a
+provider: dukascopy
+library: dukascopy-python
+instruments: [XAUUSD, BTCUSD]
+timeframe_primary: M1
+timeframe_experiment: M15
+development_month: "2026-10"
+test_month: "2026-11"
+initial_cash_usd: "10000"
+seed: 42
+window_size: 16
+# Simulation assumptions per instrument (NOT verified broker specs):
+execution_assumptions:
+  spread_bps: 2
+  slippage_bps: 1
+  fee_bps: 5
+  fee_kind: proportional_bps
+training_status: "GENUINE TRAINING: NOT IMPLEMENTED — ARCHITECTURAL DECISION REQUIRED"

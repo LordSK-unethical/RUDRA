@@ -39,6 +39,16 @@ evaluation, and SQLite/PostgreSQL persistence (Alembic 0002). See
 `uv run python scripts/genesis_demo.py` (synthetic data, scripted dummy —
 mechanics only, no intelligence claim).
 
+**Genesis 3a** adds real-data infrastructure: Dukascopy acquisition
+(`dukascopy-python`, BID M1 for XAUUSD/BTCUSD Oct–Nov 2026, immutable raw
+Parquet + manifests), validated M15 aggregation (availability-time
+timestamps, no lookahead), a multi-instrument Genesis environment
+(shared account, per-instrument execution/clocks), frozen October→
+November test isolation, and HTML/JSON/CSV backtest reporting
+(`docs/genesis/GENESIS_3A_EXPERIMENT.md`). Genuine agent training remains
+**not implemented** — no learner exists in this repo; 3a runs are labelled
+environment-validation experiments.
+
 Database migrations verified on SQLite; Docker/PostgreSQL services are
 defined but were not runnable on the dev machine (no Docker installed) —
 documented honestly in `docs/DEVELOPMENT_SETUP.md`.

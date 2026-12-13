@@ -465,6 +465,18 @@ wheels = [
 ]
 
 [[package]]
+name = "dukascopy-python"
+version = "7.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "requests" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/3e/6a/38a22e81a7ca75de3dfa0d3f96fdcfa8be43f327279ae6af8e294a067fa0/dukascopy_python-7.0.0.tar.gz", hash = "sha256:6a5b748b88b2091d38baa49e4eb582a8aab40ea38a1cb487b43e00f9c3dae658", size = 108615, upload-time = "2026-11-17T23:57:43.406Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/13/79/64969d1c082ee37d76543bf5ed0324e9c771d6fb6938c95bb53752aaadae/dukascopy_python-7.0.0-py3-none-any.whl", hash = "sha256:d7781275e461edc0b096d62aa26a794c7cfbadc3934c4a9f601393deb5fc2613", size = 110482, upload-time = "2026-11-17T23:57:41.948Z" },
+]
+
+[[package]]
 name = "farama-notifications"
 version = "0.0.6"
 source = { registry = "https://pypi.org/simple" }
@@ -1737,6 +1749,7 @@ dependencies = [
     { name = "alembic" },
     { name = "deap" },
     { name = "duckdb" },
+    { name = "dukascopy-python" },
     { name = "fastapi" },
     { name = "gymnasium" },
     { name = "mlflow" },
@@ -1783,6 +1796,7 @@ requires-dist = [
     { name = "alembic", specifier = ">=1.13" },
     { name = "deap", specifier = ">=1.4" },
     { name = "duckdb", specifier = ">=0.10" },
+    { name = "dukascopy-python", specifier = ">=7.0.0" },
     { name = "fastapi", specifier = ">=0.110" },
     { name = "gymnasium", specifier = ">=0.29" },
     { name = "httpx", marker = "extra == 'dev'", specifier = ">=0.27" },

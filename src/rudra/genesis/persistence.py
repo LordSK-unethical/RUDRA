@@ -28,6 +28,9 @@ def persist_episode(
     config: dict[str, Any],
     summary: dict[str, Any],
 ) -> str:
+    existing = session.query(GenesisEpisodeModel).filter_by(episode_id=recorder.episode_id).first()
+    if existing is not None:
+        return recorder.episode_id  # idempotent re-persist (safe resume)
     session.add(
         GenesisEpisodeModel(
             episode_id=recorder.episode_id,
@@ -57,7 +60,8 @@ def persist_episode(
             session.add(
                 GenesisExecutionModel(
                     episode_id=recorder.episode_id,
-                    execution_id=str(p.get("execution_id", "")),
+                    # execution ids are canonical per-episode; namespace for global uniqueness
+                    execution_id=f"{recorder.episode_id}:{p.get('execution_id', '')}",
                     action_id=p.get("action_id"),
                     position_id=p.get("position_id"),
                     status=str(p.get("status", "unknown")),

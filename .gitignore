@@ -24,3 +24,5 @@ mlruns/
 .vscode/
 *.log
 *.db
+data/manifests/
+data/reports/

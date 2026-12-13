@@ -36,9 +36,18 @@ from rudra.genesis.models import (
 
 
 class ExecutionEngine:
-    def __init__(self, config: GenesisConfig, account: AccountLedger) -> None:
+    def __init__(
+        self,
+        config: GenesisConfig,
+        account: AccountLedger,
+        *,
+        id_prefix: str = "",
+        instrument: str | None = None,
+    ) -> None:
         self._config = config
         self._account = account
+        self._id_prefix = id_prefix
+        self._instrument = instrument
         self._pos_counter = 0  # deterministic per-episode position ids (replay)
         self._exe_counter = 0
 
@@ -54,7 +63,7 @@ class ExecutionEngine:
 
     def _record(self, **kw: object) -> ExecutionRecord:
         self._exe_counter += 1
-        kw.setdefault("execution_id", f"exe_{self._exe_counter:06d}")
+        kw.setdefault("execution_id", f"exe_{self._id_prefix}{self._exe_counter:06d}")
         return ExecutionRecord(**kw)  # type: ignore[arg-type]
 
     # -- market orders ----------------------------------------------------------
@@ -63,13 +72,17 @@ class ExecutionEngine:
     ) -> tuple[GenesisPosition, ExecutionRecord]:
         cfg = self._config
         assert action.quantity is not None and action.instrument is not None
+        if self._instrument is not None and action.instrument != self._instrument:
+            raise ValueError(
+                f"engine for {self._instrument} cannot open {action.instrument} position"
+            )
         is_buy = action.type.value == "buy"
         base = D(bar.open)
         price, spread_unit, slip_unit = self._adj(base, buy_side=is_buy)
         fee = cfg.fee_for(action.quantity, price)
         self._pos_counter += 1
         pos = GenesisPosition(
-            position_id=f"pos_{self._pos_counter:06d}",
+            position_id=f"pos_{self._id_prefix}{self._pos_counter:06d}",
             instrument=action.instrument,
             direction=Direction.LONG if is_buy else Direction.SHORT,
             entry_price=price,
@@ -111,6 +124,10 @@ class ExecutionEngine:
         ambiguous: bool = False,
     ) -> tuple[Decimal, ExecutionRecord]:
         """Close (full/partial). Returns gross realised P&L for closed part."""
+        if self._instrument is not None and position.instrument != self._instrument:
+            raise ValueError(
+                f"engine for {self._instrument} cannot close {position.instrument} position"
+            )
         qty = position.remaining_quantity if action.quantity is None else action.quantity
         is_buy_close = position.direction is Direction.SHORT  # closing short = buy
         base = base_price if base_price is not None else D(bar.open)
@@ -169,6 +186,8 @@ class ExecutionEngine:
         for pos in positions:
             if not pos.is_open:
                 continue
+            if self._instrument is not None and pos.instrument != self._instrument:
+                continue  # never scan another instrument's position on this bar
             is_long = pos.direction is Direction.LONG
             sl_hit = (
                 (lo <= pos.stop_loss)
